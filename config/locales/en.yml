@@ -1,0 +1,148 @@
+en:
+  activerecord:
+    models:
+      maglev_redirects/redirect:
+        one: Redirect
+        other: Redirects
+      maglev_redirects/not_found_path:
+        one: 404 path
+        other: 404 paths
+    attributes:
+      maglev_redirects/redirect:
+        source_path: Old path
+        target: Redirect to
+        status_code: Type
+        active: Active
+        notes: Notes
+    errors:
+      models:
+        maglev_redirects/redirect:
+          attributes:
+            source_path:
+              root: can't be the home page
+              reserved: is part of the site's own pages (like the editor) and can't be redirected
+              taken: already has a redirect
+              chained: is the target of another redirect; point that one straight at the new page instead
+            target:
+              invalid_target: must be a path on this site (starting with /) or a full URL (https://...)
+              itself: can't be the old path itself
+              chained: is redirected again; use its final destination instead
+
+  maglev_redirects:
+    not_found_page:
+      default_title: Page not found
+
+    redirect_csv:
+      errors:
+        no_file: Choose a CSV file to import.
+        too_large: The file is too big (%{size} at most).
+        missing_columns: "The file needs these columns: %{columns}."
+        unreadable: "The file couldn't be read as CSV (%{message})."
+        regex: Regular expression redirects aren't supported.
+        active: "\"%{value}\" isn't a valid active value (use yes or no)."
+
+    editor:
+      sidebar_label: Redirects and 404s
+
+      tabs:
+        redirects: Redirects
+        not_found_paths: 404s
+
+      actions:
+        edit: Edit
+        open_target: Open the target
+        delete: Delete
+        confirm_delete: Delete this redirect?
+
+      flash:
+        redirects:
+          created: "%{path} now redirects."
+          updated: The redirect for %{path} was saved.
+          destroyed: "%{path} no longer redirects."
+          imported: "Import done: %{created} created, %{updated} updated, %{unchanged} unchanged."
+        not_found_paths:
+          ignored: "%{path} is ignored."
+          restored: "%{path} is back in the list."
+          destroyed: "%{path} was removed from the list."
+          cleared:
+            zero: The 404 list was already empty.
+            one: 1 path was removed from the 404 list.
+            other: "%{count} paths were removed from the 404 list."
+          page_created: The 404 page was created. Add sections, then publish it.
+          page_not_created: The 404 page couldn't be created.
+
+      redirects:
+        index:
+          title: Redirects
+          description: Send visitors from old URLs to the right page.
+          search_placeholder: Search by path or URL
+          new: New redirect
+          import: Import CSV
+          export: Export CSV
+          empty: No redirects yet.
+          no_results: No redirects match your search.
+          summary:
+            one: "→ %{target} · %{code} · 1 visit"
+            other: "→ %{target} · %{code} · %{count} visits"
+        new:
+          title: New redirect
+        edit:
+          title: Edit redirect
+        form:
+          source_path_placeholder: /old-page
+          target_placeholder: /new-page or https://...
+          active_placeholder: Turn off to keep the redirect without following it
+          status_codes:
+            "301": Permanent (301)
+            "302": Temporary (302)
+          hits:
+            zero: Not followed yet.
+            one: Followed once.
+            other: Followed %{count} times.
+          last_hit: Last %{time} ago.
+          submit: Save
+          submitting: Saving...
+        import:
+          title: Import redirects
+          intro: Upload a CSV file with one redirect per row.
+          columns_html: "Columns: <code>source</code> and <code>target</code>, plus optional <code>code</code> (301 or 302), <code>active</code> (yes or no) and <code>notes</code>. An exported file can be edited and imported back."
+          wordpress: Exports from WordPress's Redirection plugin work as they are.
+          all_or_nothing: Rows for paths that already redirect update them. If any row has a problem, nothing is imported, so the file can be fixed and uploaded again.
+          file: CSV file
+          failed: "Nothing was imported. Fix these rows and try again:"
+          line: "Line %{line}: %{message}"
+          submit: Import
+          submitting: Importing...
+
+      not_found_paths:
+        index:
+          title: 404s
+          description: Pages visitors asked for that don't exist. Redirect the ones that still get visits.
+          search_placeholder: Search by path
+          show:
+            open: Open
+            ignored: Ignored
+            redirected: Redirected
+          sort:
+            hits: Sort by visits
+            recent: Sort by date
+          summary:
+            one: "1 visit · last %{time} ago"
+            other: "%{count} visits · last %{time} ago"
+          referrer: "From %{referrer}"
+          empty:
+            open: No 404s to look at.
+            ignored: No ignored paths.
+            redirected: No 404 paths redirect yet.
+          clear: Clear the list
+          confirm_clear: Remove every path from the 404 list, ignored ones included?
+        page_status:
+          missing: Visitors get a plain 404 page. Create a 404 page (%{path}) to lay it out like the rest of the site.
+          unpublished: The 404 page (%{path}) isn't published yet, so visitors still get the plain one.
+          create: Create the 404 page
+          open: Open the 404 page
+        actions:
+          redirect: Redirect this path
+          edit_redirect: Edit the redirect
+          ignore: Ignore
+          restore: Restore

@@ -1,0 +1,39 @@
+<%= render Maglev::Uikit::PageLayoutComponent.new(back_path: editor_maglev_redirects_redirects_path(maglev_editing_route_context)) do |page_layout| %>
+  <% page_layout.with_title_content t("maglev_redirects.editor.redirects.import.title") %>
+  <% page_layout.with_notification_content maglev_flash_message %>
+
+  <%= render "maglev_redirects/editor/shared/stylesheet" %>
+
+  <%= form_with url: import_editor_maglev_redirects_redirects_path(maglev_editing_route_context), multipart: true,
+        id: "maglev-redirects-import", html: { class: "flex flex-col flex-1 overflow-y-auto gap-4", data: { turbo_frame: "_top" } } do |f| %>
+    <div class="text-sm text-gray-800 space-y-2">
+      <p><%= t("maglev_redirects.editor.redirects.import.intro") %></p>
+      <p class="maglev-redirects-columns"><%= t("maglev_redirects.editor.redirects.import.columns_html") %></p>
+      <p><%= t("maglev_redirects.editor.redirects.import.wordpress") %></p>
+      <p><%= t("maglev_redirects.editor.redirects.import.all_or_nothing") %></p>
+    </div>
+
+    <div class="flex flex-col gap-2">
+      <%= f.label :file, t("maglev_redirects.editor.redirects.import.file"), class: "block font-semibold text-gray-800" %>
+      <%= f.file_field :file, accept: ".csv,text/csv", required: true, class: "maglev-redirects-file-input" %>
+    </div>
+
+    <% if @result && !@result.success? %>
+      <div class="maglev-redirects-errors" role="alert">
+        <p class="font-semibold"><%= t("maglev_redirects.editor.redirects.import.failed") %></p>
+        <ul>
+          <% @result.errors.each do |line, message| %>
+            <li><%= line ? t("maglev_redirects.editor.redirects.import.line", line:, message:) : message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+  <% end %>
+
+  <% page_layout.with_footer do %>
+    <%= submit_tag t("maglev_redirects.editor.redirects.import.submit"),
+          form: "maglev-redirects-import",
+          class: maglev_button_classes(color: :primary, size: :big),
+          data: { turbo_submits_with: t("maglev_redirects.editor.redirects.import.submitting") } %>
+  <% end %>
+<% end %>

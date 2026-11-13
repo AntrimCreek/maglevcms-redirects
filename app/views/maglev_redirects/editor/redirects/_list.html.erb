@@ -1,0 +1,43 @@
+<div class="flex-1 overflow-y-auto" data-maglev-redirects-list>
+  <% if @redirects.empty? %>
+    <p class="text-center mt-8">
+      <%= t(@query ? "maglev_redirects.editor.redirects.index.no_results" : "maglev_redirects.editor.redirects.index.empty") %>
+    </p>
+  <% else %>
+    <%= render Maglev::Uikit::List::ListComponent.new do |list| %>
+      <% @redirects.each do |redirect| %>
+        <% edit_path = edit_editor_maglev_redirects_redirect_path(redirect, **maglev_editing_route_context, **filter_params) %>
+        <% list.with_item_content(id: dom_id(redirect), link: { url: edit_path, data: { turbo_frame: "_top" } }, options: { variant: :ghost }) do |item| %>
+          <% item.with_title do %>
+            <span class="<%= "line-through text-gray-400" unless redirect.active? %>"><%= redirect.source_path %></span>
+          <% end %>
+          <% item.with_sub_title_content(
+            t("maglev_redirects.editor.redirects.index.summary",
+              target: redirect.target, code: redirect.status_code, count: redirect.hits_count)
+          ) %>
+          <% item.with_action do %>
+            <%= render Maglev::Uikit::MenuDropdownComponent.new(icon_name: "more_2") do |menu| %>
+              <% menu.with_item_link_to(edit_path, data: { turbo_frame: "_top" }) do |menu_item| %>
+                <% menu_item.with_icon_content("pencil") %>
+                <% menu_item.with_label_content(t("maglev_redirects.editor.actions.edit")) %>
+              <% end %>
+              <% menu.with_item_link_to(redirect.target, target: "_blank", rel: "noopener") do |menu_item| %>
+                <% menu_item.with_icon_content("external_link") %>
+                <% menu_item.with_label_content(t("maglev_redirects.editor.actions.open_target")) %>
+              <% end %>
+              <% menu.with_item_divider %>
+              <% menu.with_item_button_to(
+                editor_maglev_redirects_redirect_path(redirect, **maglev_editing_route_context, **filter_params),
+                method: :delete, variant: "danger",
+                data: { turbo_confirm: t("maglev_redirects.editor.actions.confirm_delete"), turbo_frame: "_top" }
+              ) do |menu_item| %>
+                <% menu_item.with_icon_content("delete_bin") %>
+                <% menu_item.with_label_content(t("maglev_redirects.editor.actions.delete")) %>
+              <% end %>
+            <% end %>
+          <% end %>
+        <% end %>
+      <% end %>
+    <% end %>
+  <% end %>
+</div>

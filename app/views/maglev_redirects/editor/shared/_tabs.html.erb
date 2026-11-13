@@ -1,0 +1,14 @@
+<%= render "maglev_redirects/editor/shared/stylesheet" %>
+
+<%= render Maglev::Uikit::TabsComponent.new do |tabs| %>
+  <% tabs.with_tab(
+    label: t("maglev_redirects.editor.tabs.redirects"),
+    active: controller_name == "redirects",
+    link: { url: editor_maglev_redirects_redirects_path(maglev_editing_route_context), html_options: { data: { turbo_frame: "_top" } } }
+  ) %>
+  <% tabs.with_tab(
+    label: t("maglev_redirects.editor.tabs.not_found_paths"),
+    active: controller_name == "not_found_paths",
+    link: { url: editor_maglev_redirects_not_found_paths_path(maglev_editing_route_context), html_options: { data: { turbo_frame: "_top" } } }
+  ) %>
+<% end %>

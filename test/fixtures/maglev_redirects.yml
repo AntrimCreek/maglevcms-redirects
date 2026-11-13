@@ -1,0 +1,20 @@
+old_products:
+  source_path: /old-products
+  source_key: /old-products
+  target: /products
+  target_key: /products
+  status_code: 301
+  hits_count: 3
+
+spring_sale:
+  source_path: /blog/Spring-Sale
+  source_key: /blog/spring-sale
+  target: https://example.com/sale?ref=blog
+  status_code: 302
+
+retired:
+  source_path: /retired
+  source_key: /retired
+  target: /products
+  target_key: /products
+  active: false

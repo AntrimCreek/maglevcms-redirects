@@ -1,0 +1,31 @@
+<%# The submit button is rendered in the page footer, outside the form, so it needs the form's id. %>
+<%= form_with model: redirect, scope: :redirect, url: url, method: method, id: "maglev-redirects-form",
+      html: { class: "flex flex-col flex-1 overflow-y-hidden", data: { turbo_frame: "_top" } } do |f| %>
+  <% filter_params.each do |name, value| %>
+    <%= hidden_field_tag name, value %>
+  <% end %>
+
+  <div class="grid grid-cols-1 gap-4 overflow-y-auto">
+    <%= f.text_field :source_path, placeholder: t("maglev_redirects.editor.redirects.form.source_path_placeholder") %>
+    <%= f.text_field :target, placeholder: t("maglev_redirects.editor.redirects.form.target_placeholder") %>
+    <%= f.select :status_code, MaglevRedirects::Redirect::STATUS_CODES.map { |code| [ t("maglev_redirects.editor.redirects.form.status_codes.#{code}"), code ] } %>
+    <%= f.check_box :active, placeholder: t("maglev_redirects.editor.redirects.form.active_placeholder") %>
+    <%= f.textarea :notes, rows: 3 %>
+
+    <% if redirect.persisted? %>
+      <p class="text-sm text-gray-500">
+        <%= t("maglev_redirects.editor.redirects.form.hits", count: redirect.hits_count) %>
+        <% if redirect.last_hit_at %>
+          <%= t("maglev_redirects.editor.redirects.form.last_hit", time: time_ago_in_words(redirect.last_hit_at)) %>
+        <% end %>
+      </p>
+    <% end %>
+  </div>
+
+  <% content_for :submit_button do %>
+    <%= f.submit t("maglev_redirects.editor.redirects.form.submit"),
+          form: "maglev-redirects-form",
+          class: maglev_button_classes(color: :primary, size: :big),
+          data: { turbo_submits_with: t("maglev_redirects.editor.redirects.form.submitting") } %>
+  <% end %>
+<% end %>

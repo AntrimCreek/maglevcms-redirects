@@ -1,0 +1,56 @@
+<%= render Maglev::Uikit::PageLayoutComponent.new(back_path: editor_real_root_path(maglev_editing_route_context)) do |page_layout| %>
+  <% page_layout.with_title_content t("maglev_redirects.editor.not_found_paths.index.title") %>
+  <% page_layout.with_description_content t("maglev_redirects.editor.not_found_paths.index.description") %>
+  <% page_layout.with_notification_content maglev_flash_message %>
+
+  <div class="space-y-5 flex flex-col h-full">
+    <%= render "maglev_redirects/editor/shared/tabs" %>
+
+    <%= render "page_status" %>
+
+    <%= render Maglev::Uikit::Form::SearchFormComponent.new(
+      name: "q",
+      value: @query,
+      search_path: editor_maglev_redirects_not_found_paths_path(**maglev_editing_route_context, **filter_params.except(:q)),
+      options: {
+        placeholder: t("maglev_redirects.editor.not_found_paths.index.search_placeholder"),
+        data: { turbo_action: "replace" }
+      }
+    ) %>
+
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <%= render Maglev::Uikit::TabsComponent.new(variant: :pills) do |tabs| %>
+        <% MaglevRedirects::Editor::NotFoundPathsController::SHOWS.each do |value| %>
+          <% tabs.with_tab(
+            label: t("maglev_redirects.editor.not_found_paths.index.show.#{value}"),
+            active: show_filter == value,
+            link: {
+              url: editor_maglev_redirects_not_found_paths_path(**maglev_editing_route_context, **filter_params, show: (value unless value == "open")),
+              html_options: { data: { turbo_action: "replace" } }
+            }
+          ) %>
+        <% end %>
+      <% end %>
+
+      <% other_sort = sort_order == "hits" ? "recent" : "hits" %>
+      <%= link_to t("maglev_redirects.editor.not_found_paths.index.sort.#{other_sort}"),
+            editor_maglev_redirects_not_found_paths_path(**maglev_editing_route_context, **filter_params, sort: (other_sort unless other_sort == "hits")),
+            class: "text-sm text-gray-500 hover:text-gray-800", data: { turbo_action: "replace" } %>
+    </div>
+
+    <%= render "list" %>
+  </div>
+
+  <% page_layout.with_footer do %>
+    <div>
+      <div class="pb-2">
+        <%= render Maglev::Uikit::PaginationComponent.new(pagy: @pagy, item_name: "path", show_info: false) %>
+      </div>
+      <%= button_to t("maglev_redirects.editor.not_found_paths.index.clear"),
+            clear_editor_maglev_redirects_not_found_paths_path(maglev_editing_route_context),
+            method: :delete,
+            class: maglev_button_classes(color: :secondary, size: :big),
+            form: { data: { turbo_confirm: t("maglev_redirects.editor.not_found_paths.index.confirm_clear"), turbo_frame: "_top" } } %>
+    </div>
+  <% end %>
+<% end %>

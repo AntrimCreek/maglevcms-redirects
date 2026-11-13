@@ -1,0 +1,10 @@
+<%= render Maglev::Uikit::PageLayoutComponent.new(back_path: editor_maglev_redirects_redirects_path(**maglev_editing_route_context, **filter_params)) do |page_layout| %>
+  <% page_layout.with_title_content t("maglev_redirects.editor.redirects.new.title") %>
+  <% page_layout.with_notification_content maglev_flash_message %>
+
+  <%= render "form", redirect: @redirect, url: editor_maglev_redirects_redirects_path(maglev_editing_route_context), method: :post %>
+
+  <% page_layout.with_footer do %>
+    <%= yield :submit_button %>
+  <% end %>
+<% end %>

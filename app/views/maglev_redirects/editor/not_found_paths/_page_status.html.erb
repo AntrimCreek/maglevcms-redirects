@@ -1,0 +1,15 @@
+<% unless @not_found_page_status == :published %>
+  <div class="maglev-redirects-notice">
+    <p><%= t("maglev_redirects.editor.not_found_paths.page_status.#{@not_found_page_status}", path: "/#{MaglevRedirects::NotFoundPage.path}") %></p>
+    <% if @not_found_page_status == :missing %>
+      <%= button_to t("maglev_redirects.editor.not_found_paths.page_status.create"),
+            create_page_editor_maglev_redirects_not_found_paths_path(maglev_editing_route_context),
+            class: maglev_button_classes(color: :primary), form: { data: { turbo_frame: "_top" } } %>
+    <% else %>
+      <% page = MaglevRedirects::NotFoundPage.find(maglev_site) %>
+      <%= link_to t("maglev_redirects.editor.not_found_paths.page_status.open"),
+            editor_real_root_path(maglev_editing_route_context(page:)),
+            class: maglev_button_classes(color: :primary), data: { turbo_frame: "_top" } %>
+    <% end %>
+  </div>
+<% end %>

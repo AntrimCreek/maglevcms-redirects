@@ -1,0 +1,48 @@
+<div class="flex-1 overflow-y-auto" data-maglev-redirects-list>
+  <% if @not_found_paths.empty? %>
+    <p class="text-center mt-8"><%= t("maglev_redirects.editor.not_found_paths.index.empty.#{show_filter}") %></p>
+  <% else %>
+    <%= render Maglev::Uikit::List::ListComponent.new do |list| %>
+      <% @not_found_paths.each do |not_found_path| %>
+        <% list.with_item_content(id: dom_id(not_found_path), options: { variant: :ghost }) do |item| %>
+          <% item.with_title_content(not_found_path.path) %>
+          <% item.with_sub_title do %>
+            <%= t("maglev_redirects.editor.not_found_paths.index.summary",
+                  count: not_found_path.hits_count, time: time_ago_in_words(not_found_path.last_seen_at)) %>
+            <% if not_found_path.last_referrer %>
+              <span class="block truncate" title="<%= not_found_path.last_referrer %>">
+                <%= t("maglev_redirects.editor.not_found_paths.index.referrer", referrer: not_found_path.last_referrer) %>
+              </span>
+            <% end %>
+          <% end %>
+          <% item.with_action do %>
+            <% row_path = editor_maglev_redirects_not_found_path_path(not_found_path, **maglev_editing_route_context, **filter_params) %>
+            <%= render Maglev::Uikit::MenuDropdownComponent.new(icon_name: "more_2") do |menu| %>
+              <% redirect = not_found_path.redirect if show_filter == "redirected" %>
+              <% if redirect %>
+                <% menu.with_item_link_to(edit_editor_maglev_redirects_redirect_path(redirect, maglev_editing_route_context), data: { turbo_frame: "_top" }) do |menu_item| %>
+                  <% menu_item.with_icon_content("pencil") %>
+                  <% menu_item.with_label_content(t("maglev_redirects.editor.not_found_paths.actions.edit_redirect")) %>
+                <% end %>
+              <% else %>
+                <% menu.with_item_link_to(new_editor_maglev_redirects_redirect_path(**maglev_editing_route_context, source_path: not_found_path.path), data: { turbo_frame: "_top" }) do |menu_item| %>
+                  <% menu_item.with_icon_content("arrow_right_long") %>
+                  <% menu_item.with_label_content(t("maglev_redirects.editor.not_found_paths.actions.redirect")) %>
+                <% end %>
+              <% end %>
+              <% menu.with_item_button_to(row_path, method: :patch, params: { "not_found_path[ignored]" => !not_found_path.ignored? }, data: { turbo_frame: "_top" }) do |menu_item| %>
+                <% menu_item.with_icon_content(not_found_path.ignored? ? "eraser" : "archive_stack") %>
+                <% menu_item.with_label_content(t("maglev_redirects.editor.not_found_paths.actions.#{not_found_path.ignored? ? "restore" : "ignore"}")) %>
+              <% end %>
+              <% menu.with_item_divider %>
+              <% menu.with_item_button_to(row_path, method: :delete, variant: "danger", data: { turbo_frame: "_top" }) do |menu_item| %>
+                <% menu_item.with_icon_content("delete_bin") %>
+                <% menu_item.with_label_content(t("maglev_redirects.editor.actions.delete")) %>
+              <% end %>
+            <% end %>
+          <% end %>
+        <% end %>
+      <% end %>
+    <% end %>
+  <% end %>
+</div>
