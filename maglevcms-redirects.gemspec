@@ -11,6 +11,8 @@ Gem::Specification.new do |spec|
                      "as a regular Maglev page."
   spec.homepage    = "https://github.com/AntrimCreek/maglevcms-redirects"
   spec.metadata["source_code_uri"] = spec.homepage
+  # Private for now: blocks an accidental `gem push` to rubygems.org. Remove to publish there.
+  spec.metadata["allowed_push_host"] = "https://rubygems.pkg.github.com/AntrimCreek"
   spec.license     = "MIT"
   spec.required_ruby_version = ">= 3.2"
 
