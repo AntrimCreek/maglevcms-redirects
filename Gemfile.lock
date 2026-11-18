@@ -1,5 +1,7 @@
-PATH
-  remote: ../maglevcms-snapshots
+GIT
+  remote: git@github.com:AntrimCreek/maglevcms-snapshots.git
+  revision: 4d972f4f8d480fd6ad22a08f4542c0ad744d9711
+  branch: main
   specs:
     maglevcms-snapshots (0.1.0)
       maglevcms (~> 3.1)

@@ -14,6 +14,7 @@ gem "rubocop-rails-omakase", require: false
 group :development, :test do
   gem "debug", ">= 1.0.0"
 
-  # Not a dependency: only for the test of the redirects in its snapshots (test/integration/snapshots_test.rb)
-  gem "maglevcms-snapshots", path: "../maglevcms-snapshots"
+  # Not a dependency: only for the test of the redirects in its snapshots (test/integration/snapshots_test.rb).
+  # To work on both gems side by side: bundle config set local.maglevcms-snapshots ../maglevcms-snapshots
+  gem "maglevcms-snapshots", git: "git@github.com:AntrimCreek/maglevcms-snapshots.git", branch: "main"
 end
