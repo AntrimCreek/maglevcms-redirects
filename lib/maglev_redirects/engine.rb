@@ -39,6 +39,16 @@ module MaglevRedirects
       end
     end
 
+    # With maglevcms-snapshots, the redirects go in the site's snapshots (the 404 log doesn't:
+    # it's traffic, not content). An initializer, so it runs whichever gem loads first. An
+    # import skips the model's callbacks, so the lookup cache is cleared afterwards.
+    initializer "maglev_redirects.snapshots" do
+      next unless defined?(MaglevSnapshots)
+
+      MaglevSnapshots.register(:redirects, models: %w[MaglevRedirects::Redirect],
+                                           after_import: -> { MaglevRedirects::Redirect.clear_cache })
+    end
+
     initializer "maglev_redirects.assets" do |app|
       if defined?(Sprockets) && app.config.respond_to?(:assets)
         app.config.assets.precompile += %w[maglev_redirects/editor.css]

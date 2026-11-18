@@ -82,6 +82,12 @@ In development, Rails shows its detailed error pages in place of the 404 page
 (`consider_all_requests_local`). Try the 404 page with `RAILS_ENV=production`, or set
 `config.consider_all_requests_local = false` temporarily.
 
+### Snapshots
+
+With [maglevcms-snapshots](https://github.com/AntrimCreek/maglevcms-snapshots) in the app, the
+redirects are saved and restored with the rest of the site's content (a staging copy gets
+production's redirects). The 404 log isn't: it's traffic, not content. Nothing to configure.
+
 ## How it hooks into Maglev
 
 Maglev has no plugin API yet, so the gem uses these extension points:
